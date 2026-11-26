@@ -16,12 +16,28 @@ const sections = [
         title: 'ML & Research',
         summary: 'Handwriting recognition, LLM agent research and technical AI safety.',
         icon: 'icons/ml-research.svg',
-        entries: [
-            ['Handwritten Math Recognition', 'Convert handwritten math to LaTeX.', profile + '/hme-recognition-app'],
-            ['Russian Handwriting Recognition', 'Recognize handwritten text with a CRNN.', profile + '/hand-crnn-app'],
-            ['propagate-bench', 'Study free-riding in knowledge transfer between LLM agents.', profile + '/propagate-bench'],
-            ['Technical AI Safety Mind Map', 'A visual map from the Technical AI Safety course.', profile + '/tech-ai-safety-mindmap'],
-            ['Sirius Summer · Mentoring', 'A project on student engagement in educational videos.', profile + '/determining-the-degree-of-involvement']
+        groups: [
+            {
+                title: 'Handwritten OCR Systems',
+                entries: [
+                    ['Mixed-Doc-OCR-App', 'My graduation thesis builds on both systems introduced below to digitize pages with handwritten Russian, math formulas and printed text. This work greatly improves both models using Transformers and provides an extensible system for even local processing.', null, 'Private now'],
+                    ['Handwritten Math Recognition', 'Convert handwritten math to LaTeX.', profile + '/hme-recognition-app'],
+                    ['Russian Handwriting Recognition', 'Recognize handwritten text with a CRNN.', profile + '/hand-crnn-app']
+                ]
+            },
+            {
+                title: 'AI Safety',
+                entries: [
+                    ['propagate-bench', 'Study free-riding in knowledge transfer between LLM agents.', profile + '/propagate-bench'],
+                    ['Technical AI Safety Roadmap', 'A mind map from the Technical AI Safety course.', profile + '/tech-ai-safety-mindmap']
+                ]
+            },
+            {
+                title: 'Mentoring',
+                entries: [
+                    ['Sirius Summer', 'A project on student engagement in educational videos.', profile + '/determining-the-degree-of-involvement']
+                ]
+            }
         ]
     },
     {
@@ -81,23 +97,52 @@ function makeIcon(section) {
     return icon;
 }
 
-function makeEntry([name, description, href]) {
+function makeEntry([name, description, href, status]) {
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.className = 'entry';
-    link.href = href;
+    const content = document.createElement(href ? 'a' : 'div');
+    content.className = 'entry';
 
     const label = document.createElement('strong');
     label.textContent = name;
     const detail = document.createElement('small');
     detail.textContent = description;
-    const arrow = document.createElement('span');
-    arrow.textContent = '↗';
-    arrow.setAttribute('aria-hidden', 'true');
+    content.append(label, detail);
 
-    link.append(label, detail, arrow);
-    item.append(link);
+    if (href) {
+        content.href = href;
+        const arrow = document.createElement('span');
+        arrow.className = 'entry-arrow';
+        arrow.textContent = '↗';
+        arrow.setAttribute('aria-hidden', 'true');
+        content.append(arrow);
+    } else {
+        content.classList.add('entry-preview');
+        const badge = document.createElement('span');
+        badge.className = 'entry-status';
+        badge.textContent = status;
+        content.append(badge);
+    }
+
+    item.append(content);
     return item;
+}
+
+function makeEntryList(items) {
+    const list = document.createElement('ul');
+    list.className = 'entries';
+    list.append(...items.map(makeEntry));
+    return list;
+}
+
+function makeGroup(group, index) {
+    const block = document.createElement('section');
+    block.className = 'entry-group';
+    const heading = document.createElement('h3');
+    heading.id = 'research-group-' + index;
+    heading.textContent = group.title;
+    block.setAttribute('aria-labelledby', heading.id);
+    block.append(heading, makeEntryList(group.entries));
+    return block;
 }
 
 const tabs = sections.map((section, index) => {
@@ -141,7 +186,7 @@ function showSection(index) {
     title.textContent = section.title;
     summary.textContent = section.summary;
     art.replaceChildren(makeIcon(section));
-    entries.replaceChildren(...section.entries.map(makeEntry));
+    entries.replaceChildren(...(section.groups ? section.groups.map(makeGroup) : [makeEntryList(section.entries)]));
 }
 
 function moveSection(offset) {

@@ -140,7 +140,7 @@ a {
     padding: 13px 0;
 }
 
-.entry:hover {
+a.entry:hover {
     color: var(--accent);
 }
 
@@ -154,11 +154,80 @@ a {
     line-height: 1.4;
 }
 
-.entry span {
+.entry-arrow {
     grid-column: 2;
     grid-row: 1 / span 2;
     align-self: center;
     color: var(--accent);
+}
+
+.entry-group + .entry-group {
+    margin-top: 6px;
+}
+
+.entry-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--accent);
+    font-size: .82rem;
+    line-height: 20px;
+}
+
+.entry-group h3::before,
+.entry-group h3::after {
+    content: "";
+    border-top: 1px solid var(--line);
+}
+
+.entry-group h3::before {
+    width: 12px;
+}
+
+.entry-group h3::after {
+    flex: 1;
+}
+
+.entry-group .entries {
+    margin-top: -10px;
+    padding: 10px 12px 2px;
+    border: 1px solid var(--line);
+    border-top: 0;
+}
+
+.entry-group li:first-child {
+    border-top: 0;
+}
+
+.entry-group li:last-child {
+    border-bottom: 0;
+}
+
+.entry-group .entry {
+    padding: 7px 0;
+}
+
+.entry-preview {
+    gap: 4px 8px;
+}
+
+.entry-preview strong {
+    color: var(--accent);
+    overflow-wrap: anywhere;
+}
+
+.entry-preview small {
+    grid-column: 1 / -1;
+}
+
+.entry-status {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    color: var(--muted);
+    font-size: .72rem;
+    text-align: right;
 }
 
 .github-mark {
