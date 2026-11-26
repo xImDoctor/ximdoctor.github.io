@@ -48,7 +48,8 @@ const sections = [
         entries: [
             ['AndEngine', 'A 2.5D raycasting engine in C++ with an OpenGL renderer.', profile + '/AndEngine'],
             ['Flotilla', 'A naval battle game for Android, written in Kotlin.', profile + '/Flotilla'],
-            ['Xlib Maze Game', 'A networked maze with a Unix/Linux Xlib client.', profile + '/xlib-maze-game']
+            ['Xlib Maze Game', 'A networked maze with a Unix/Linux Xlib client.', profile + '/xlib-maze-game'],
+            ['Snake Console Game', 'The snake game in Windows console using opportunities of WinAPI.', profile + '/SnakeConsoleGame']
         ]
     },
     {
