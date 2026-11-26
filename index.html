@@ -3,9 +3,8 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ImDoctor | Title Page</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ImDoctor | Portfolio</title>
     <!-- favicon -->
     <link rel="apple-touch-icon" sizes="180x180" href="icons/favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon/favicon-32x32.png">
@@ -16,85 +15,43 @@
 </head>
 
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>Andrew ImDoctor</h1>
-            <p>Welcome to my title page!</p>
-        </div>
-        
-        <div class="preview-area">
-            <div class="preview-content" id="preview-content">
-                <img src="img/about-cover.png" alt="Preview" class="preview-image" id="preview-image">
-                <div class="preview-text">
-                    <h1 id="preview-title">About me</h1>
-                    <p id="preview-description">Click to see more information about me.</p>
+    <main class="portfolio">
+        <header class="masthead">
+            <div>
+                <p class="handle">@xImDoctor</p>
+                <h1>Andrew ImDoctor</h1>
+            </div>
+        </header>
+
+        <div class="console">
+            <nav class="dock" aria-label="Portfolio navigation">
+                <button class="arrow" type="button" id="prev" aria-label="Previous section">‹</button>
+                <div class="tabs" id="tabs" role="tablist" aria-label="Portfolio sections"></div>
+                <button class="arrow" type="button" id="next" aria-label="Next section">›</button>
+            </nav>
+
+            <section class="screen" id="preview" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
+                <div class="intro">
+                    <div class="art" id="section-art" aria-hidden="true">
+                        <img src="icons/about-cover.png" alt="">
+                    </div>
+                    <h2 id="section-title">About me</h2>
+                    <p id="section-summary"></p>
                 </div>
-            </div>
+                <ul class="entries" id="section-entries"></ul>
+            </section>
         </div>
-        
-        <div class="menu-area">
-            <div class="slider-controls">
-                <div class="slider-arrow" id="prev-arrow">‹</div>
-                <div class="slider-arrow" id="next-arrow">›</div>
-            </div>
-            
-            <div class="menu-icons" id="menu-icons">
-                <a href="/page-with-bootstrap/index.html" class="menu-item" data-title="About me" data-description="Click to see more information about me." data-image="img/about-cover.png">
-                    <img src="img/about-cover.png" alt="About me" style="object-fit:contain;"> <!-- custom object fit for this icon -->
-                </a>
-                
-                <a href="/html-css-js-labs/index.html" class="menu-item" data-title="HTML/CSS &amp; JS" data-description="Pages, code and etc made by me on the University web course." data-image="img/lab-cover.png">
-                    <img src="img/lab-cover.png" alt="Lab cover" style="object-fit:contain;">
-                </a>
-                
-                <a href="https://github.com/xImDoctor/php-labs" class="menu-item" data-title="PHP works repository" data-description="Source code of laboratory works of the University course." data-image="img/icon-style/php-icon.png">
-                    <img src="img/icon-style/php-icon.png" alt="php icon">
-                </a>
+    </main>
 
-                <a href="https://github.com/xImDoctor/web-labs" class="menu-item" data-title="Web lab works" data-description="Web lab works with PHP, OOP and Sprinthost. Check this repository.">
-                  <div class="icon-text">🕸️</div>
-                </a>
-
-                <a href="https://github.com/xImDoctor/mySQL-php-app" class="menu-item" data-title="PHP MySQL App Source repository" data-description="Source code of the simple web page that gives you an opportunity to write, edit and send SQL query to your DB." 
-                data-image="img/icon-style/database-icon.png">
-                    <img src="img/icon-style/database-icon.png" alt="database icon"">
-                </a>
-
-                <a href="#" class="menu-item" data-title="Contacts" data-description="You can contact me via email: andrew&#64;imdoc.ru or find me on GitHub profile - xImDoctor (check the right corner).">
-                  <div class="icon-text">📧</div>
-                </a>
-
-
-                <!-- Just example now -->
-<!-- 
-                <a href="/python-projects/index.html" class="menu-item" data-title="Python Projects" data-description="Various Python applications, scripts, and data analysis projects." data-image="img/python-cover.png">
-                    <div class="icon-text">🐍</div>
-                </a>
-                
-                <div class="menu-item" data-title="Contact Info" data-description="Get in touch with me through various channels. Email and social media links." data-image="img/contact-cover.png">
-                    <div class="icon-text">📧</div>
-                </div>
-            -->
-
-                <!--  -->
-            
-            </div>
-            
-            <div class="navigation-hint">Select the icon to see more info, click to dive into</div>
-            <!-- <div class="selection-indicator" id="selection-indicator">Nothing selected now</div> -->
-        </div>
-    </div>
-
-    
-    <footer class="footer">
-        <div class="footer-content">
-            <p class="copyright">&copy; 2025, Andrew ImDoctor</p>
-            <a href="https://github.com/xImDoctor/ximdoctor.github.io" target="_blank" class="github-link">
-                <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons/icons/github.svg" alt="GitHub" class="github-icon">
+    <footer class="page-footer">
+        <p class="navigation-hint">Hover, tap or use the arrow keys to preview a section.</p>
+        <div class="credit">
+            <span>&copy; 2025–2026, Andrew ImDoctor</span>
+            <a href="https://github.com/xImDoctor">
+                GitHub <img src="icons/github.svg" alt="" class="github-mark">
             </a>
         </div>
     </footer>
-    
 
     <script src="scripts/title-script.js"></script>
 </body>

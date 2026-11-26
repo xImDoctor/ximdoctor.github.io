@@ -1,173 +1,171 @@
+const profile = 'https://github.com/xImDoctor';
+
+const sections = [
+    {
+        id: 'about',
+        icon: 'icons/about-cover.png',
+        title: 'About me',
+        summary: 'I work across machine learning, systems programming and game development.',
+        entries: [
+            ['About Andrew', 'A closer look at my background and interests.', 'https://ximdoctor.github.io/page-with-bootstrap/index.html'],
+            ['GitHub profile', 'Explore my public repositories and contributions.', profile]
+        ]
+    },
+    {
+        id: 'research',
+        title: 'ML & Research',
+        summary: 'Handwriting recognition, LLM agent research and technical AI safety.',
+        icon: 'icons/ml-research.svg',
+        entries: [
+            ['Handwritten Math Recognition', 'Convert handwritten math to LaTeX.', profile + '/hme-recognition-app'],
+            ['Russian Handwriting Recognition', 'Recognize handwritten text with a CRNN.', profile + '/hand-crnn-app'],
+            ['propagate-bench', 'Study free-riding in knowledge transfer between LLM agents.', profile + '/propagate-bench'],
+            ['Technical AI Safety Mind Map', 'A visual map from the Technical AI Safety course.', profile + '/tech-ai-safety-mindmap'],
+            ['Sirius Summer · Mentoring', 'A project on student engagement in educational videos.', profile + '/determining-the-degree-of-involvement']
+        ]
+    },
+    {
+        id: 'games',
+        title: 'Games & Systems',
+        summary: 'A raycasting engine, an Android game and a networked maze written in C.',
+        icon: 'icons/games-systems.svg',
+        entries: [
+            ['AndEngine', 'A 2.5D raycasting engine in C++ with an OpenGL renderer.', profile + '/AndEngine'],
+            ['Flotilla', 'A naval battle game for Android, written in Kotlin.', profile + '/Flotilla'],
+            ['Xlib Maze Game', 'A networked maze with a Unix/Linux Xlib client.', profile + '/xlib-maze-game']
+        ]
+    },
+    {
+        id: 'academic',
+        title: 'Academic Work',
+        summary: 'University coursework in frontend development, PHP and databases.',
+        icon: 'icons/academic-work.svg',
+        entries: [
+            ['HTML, CSS & JavaScript', 'Browser demos from the university web course.', 'https://ximdoctor.github.io/html-css-js-labs/index.html'],
+            ['PHP Labs', 'Source code from the PHP course.', profile + '/php-labs'],
+            ['Web Labs', 'PHP, object-oriented programming and web hosting.', profile + '/web-labs'],
+            ['PHP & MySQL App', 'A small web interface for running SQL queries.', profile + '/mySQL-php-app']
+        ]
+    },
+    {
+        id: 'contacts',
+        title: 'Contacts',
+        summary: 'Find me on GitHub or reach out by email.',
+        icon: 'icons/contacts.svg',
+        entries: [
+            ['Email', 'andrew@imdoc.ru', 'mailto:andrew@imdoc.ru'],
+            ['GitHub', '@xImDoctor', profile]
+        ]
+    }
+];
+
 // DOM Elements
-const menuItems = document.querySelectorAll('.menu-item');
-const previewContent = document.getElementById('preview-content');
-const previewImage = document.getElementById('preview-image');
-const previewTitle = document.getElementById('preview-title');
-const previewDescription = document.getElementById('preview-description');
-const selectionIndicator = document.getElementById('selection-indicator'); // Can be null if commented out
-const prevArrow = document.getElementById('prev-arrow');
-const nextArrow = document.getElementById('next-arrow');
-const menuIcons = document.getElementById('menu-icons');
+const tabList = document.getElementById('tabs');
+const panel = document.getElementById('preview');
+const art = document.getElementById('section-art');
+const title = document.getElementById('section-title');
+const summary = document.getElementById('section-summary');
+const entries = document.getElementById('section-entries');
 
 // State variables
-let currentSelection = null;
-let currentIndex = 0;
+let selected = -1;
 
 /**
- * Initialize the first item as selected
+ * Create the artwork for a tab or its preview
  */
-function initializeFirstItem() {
-    if (menuItems.length > 0) {
-        currentSelection = menuItems[0];
-        currentIndex = 0;
-        updatePreview(currentSelection);
-        currentSelection.classList.add('selected');
-        previewContent.classList.add('show');
-    }
+function makeIcon(section) {
+    const icon = document.createElement('img');
+    icon.src = section.icon;
+    icon.alt = '';
+    if (section.icon.endsWith('.svg')) icon.className = 'pixel-icon';
+    return icon;
 }
 
+function makeEntry([name, description, href]) {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.className = 'entry';
+    link.href = href;
+
+    const label = document.createElement('strong');
+    label.textContent = name;
+    const detail = document.createElement('small');
+    detail.textContent = description;
+    const arrow = document.createElement('span');
+    arrow.textContent = '↗';
+    arrow.setAttribute('aria-hidden', 'true');
+
+    link.append(label, detail, arrow);
+    item.append(link);
+    return item;
+}
+
+const tabs = sections.map((section, index) => {
+    const tab = document.createElement('button');
+    tab.className = 'tab';
+    tab.id = 'tab-' + section.id;
+    tab.type = 'button';
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    tab.setAttribute('aria-selected', 'false');
+    tab.tabIndex = -1;
+
+    const label = document.createElement('span');
+    label.textContent = section.title;
+    tab.append(makeIcon(section), label);
+    tab.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !panel.contains(document.activeElement)) showSection(index);
+    });
+    tab.addEventListener('click', () => showSection(index));
+    tabList.append(tab);
+    return tab;
+});
+
 /**
- * Update the preview area with the selected item's information
- * @param {HTMLElement} item - The selected menu item
+ * Select a tab and update the preview
  */
-function updatePreview(item) {
-    const title = item.getAttribute('data-title');
-    const description = item.getAttribute('data-description');
-    const image = item.getAttribute('data-image');
-    
-    previewTitle.textContent = title;
-    previewDescription.textContent = description;
-    
-    if (image && image !== 'null') {
-        previewImage.src = image;
-        previewImage.alt = title;
-        previewImage.style.display = 'block';
+function showSection(index) {
+    if (index === selected) return;
+
+    if (selected >= 0) {
+        tabs[selected].setAttribute('aria-selected', 'false');
+        tabs[selected].tabIndex = -1;
+    }
+
+    selected = index;
+    tabs[index].setAttribute('aria-selected', 'true');
+    tabs[index].tabIndex = 0;
+
+    const section = sections[index];
+    panel.setAttribute('aria-labelledby', tabs[index].id);
+    title.textContent = section.title;
+    summary.textContent = section.summary;
+    art.replaceChildren(makeIcon(section));
+    entries.replaceChildren(...section.entries.map(makeEntry));
+}
+
+function moveSection(offset) {
+    showSection((selected + offset + sections.length) % sections.length);
+}
+
+document.getElementById('prev').addEventListener('click', () => moveSection(-1));
+document.getElementById('next').addEventListener('click', () => moveSection(1));
+
+// Keyboard navigation
+document.addEventListener('keydown', event => {
+    const inTabs = tabList.contains(event.target);
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        if (panel.contains(event.target) && event.target !== panel) return;
+        moveSection(event.key === 'ArrowLeft' ? -1 : 1);
+    } else if (inTabs && (event.key === 'Home' || event.key === 'End')) {
+        showSection(event.key === 'Home' ? 0 : sections.length - 1);
     } else {
-        previewImage.style.display = 'none';
+        return;
     }
-    
-    // Update selection indicator only if it exists
-    if (selectionIndicator) {
-        selectionIndicator.textContent = `${currentIndex + 1}/${menuItems.length} is selected now`;
-    }
-}
 
-/**
- * Select a menu item by index
- * @param {number} index - The index of the item to select
- */
-function selectItem(index) {
-    // Remove previous selection
-    if (currentSelection) {
-        currentSelection.classList.remove('selected');
-    }
-    
-    // Add selection to new item
-    currentIndex = index;
-    currentSelection = menuItems[currentIndex];
-    currentSelection.classList.add('selected');
-    
-    // Update preview
-    updatePreview(currentSelection);
-    
-    // Show preview if hidden
-    if (!previewContent.classList.contains('show')) {
-        previewContent.classList.add('show');
-    }
-}
+    event.preventDefault();
+    if (inTabs) tabs[selected].focus();
+});
 
-/**
- * Navigate to the next item
- */
-function navigateNext() {
-    currentIndex = (currentIndex + 1) % menuItems.length;
-    selectItem(currentIndex);
-}
-
-/**
- * Navigate to the previous item
- */
-function navigatePrevious() {
-    currentIndex = currentIndex <= 0 ? menuItems.length - 1 : currentIndex - 1;
-    selectItem(currentIndex);
-}
-
-/**
- * Handle menu item click
- * @param {Event} e - The click event
- * @param {HTMLElement} item - The clicked menu item
- */
-function handleItemClick(e, item) {
-    if (item.tagName === 'DIV') {
-        // For info-only items, prevent default navigation
-        e.preventDefault();
-        console.log('Info item clicked:', item.getAttribute('data-title'));
-    }
-}
-
-/**
- * Update slider arrow visibility based on number of items
- */
-function updateSliderVisibility() {
-    if (menuItems.length > 5) { // Show arrows if more than 5 icons
-        if (prevArrow) prevArrow.classList.add('visible');
-        if (nextArrow) nextArrow.classList.add('visible');
-    }
-}
-
-/**
- * Set up event listeners
- */
-function setupEventListeners() {
-    // Mouse interactions for menu items
-    menuItems.forEach((item, index) => {
-        item.addEventListener('mouseenter', () => {
-            selectItem(index);
-        });
-
-        item.addEventListener('click', (e) => {
-            handleItemClick(e, item);
-        });
-    });
-
-    // Keyboard navigation
-    document.addEventListener('keydown', (e) => {
-        switch(e.key) {
-            case 'ArrowRight':
-                e.preventDefault();
-                navigateNext();
-                break;
-            case 'ArrowLeft':
-                e.preventDefault();
-                navigatePrevious();
-                break;
-            case 'Enter':
-                e.preventDefault();
-                if (currentSelection && currentSelection.tagName === 'A') {
-                    currentSelection.click();
-                }
-                break;
-        }
-    });
-
-    // Slider arrows (only if they exist)
-    if (prevArrow) prevArrow.addEventListener('click', navigatePrevious);
-    if (nextArrow) nextArrow.addEventListener('click', navigateNext);
-}
-
-/**
- * Initialize the application
- */
-function init() {
-    console.log('Initializing menu system...');
-    console.log('Found', menuItems.length, 'menu items');
-    
-    setupEventListeners();
-    initializeFirstItem();
-    updateSliderVisibility();
-    
-    console.log('Menu system initialized successfully');
-}
-
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', init);
+showSection(0);
