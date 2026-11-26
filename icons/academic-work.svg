@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+    <defs>
+        <path id="pixels" d="
+      M2 3h4v1h-4z M8 3h4v1h-4z
+      M1 4h2v1h-2z M6 4h2v1h-2z M11 4h2v1h-2z
+      M1 5h1v1h-1z M3 5h2v1h-2z M6 5h2v1h-2z M9 5h2v1h-2z M12 5h1v1h-1z
+      M1 6h1v1h-1z M6 6h2v1h-2z M12 6h1v1h-1z
+      M1 7h1v1h-1z M3 7h2v1h-2z M6 7h2v1h-2z M9 7h2v1h-2z M12 7h1v1h-1z
+      M1 8h1v1h-1z M6 8h2v1h-2z M12 8h1v1h-1z
+      M1 9h2v1h-2z M6 9h2v1h-2z M11 9h2v1h-2z
+      M2 10h4v1h-4z M8 10h4v1h-4z
+        "/>
+    </defs>
+    <use href="#pixels" x="2" y="2" fill="#4c7357"/>
+    <use href="#pixels" fill="#a9d3b2"/>
+</svg>
